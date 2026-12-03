@@ -31,4 +31,4 @@ For the baseline, `planning.md` gives the upper bound $O(nm3^{n-1})$. On an $n \
 
 The measured ratio was below the bound's ratio for every step from $n = 2$ to $13$, not only the ones shown here. This is expected, because the bound assumes three moves from every coordinate, but a coordinate on the left or right edge of the chart has only two. For $n \ge 8$ the measured ratio stays between 3.4 and 3.6, so each step makes the baseline about 3.5 times slower. Even with the smallest ratio we measured for these sizes, 3.4, a single run on a $20 \times 20$ chart would take around 16,000 seconds, or about four and a half hours. We did not run this, so it is only an estimate, but the DP would finish the same chart in well under a millisecond.
 
-Using dynamic programming we where able to create an alogorithm that find the correct solution from every node at a faster runnign time then our basline. 
+Using dynamic programming we where able to create an alogorithm that finds the correct solution from every node at a faster runnign time then our basline. 
