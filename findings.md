@@ -19,7 +19,7 @@ At $n = 2$ the two algorithms take the same time, about 1.7 µs, since a $2 \tim
 
 For the DP, `planning.md` gives a running time of $\Theta(nm)$. A slope of 1.024 on the log-log plot means the time grew almost exactly in proportion to the number of coordinates, so the measurements agree with this bound.
 
-For the baseline, `planning.md` gives the upper bound $O(nm3^{n-1})$. On an $n \times n$ chart this is $n^2 3^{n-1}$, so if the time grew exactly like the bound, going from $n$ to $n + 1$ would multiply it by $3((n+1)/n)^2$. The table compares this with the measured ratio of the medians for the larger sizes. The ratios for every size are computed in `src/plots.ipynb`.
+For the baseline, `planning.md` gives the upper bound $O(nm3^{n-1})$, which becomes $O(n^2 3^{n-1})$ on a square chart. For reference, the function $f(n) = n^2 3^{n-1}$ has the ratio $f(n+1)/f(n) = 3((n+1)/n)^2$. The table compares this reference ratio with the measured ratio of median running times for the larger sizes. A Big-O upper bound does not require the measured ratios to equal or stay below this reference ratio. The ratios for every size are computed in `src/plots.ipynb`.
 
 | From $n$ | To $n$ | Measured ratio | $3((n+1)/n)^2$ |
 | ---: | ---: | ---: | ---: |
@@ -29,6 +29,6 @@ For the baseline, `planning.md` gives the upper bound $O(nm3^{n-1})$. On an $n \
 | 11 | 12 | 3.48 | 3.57 |
 | 12 | 13 | 3.40 | 3.52 |
 
-The measured ratio was below the bound's ratio for every step from $n = 2$ to $13$, not only the ones shown here. This is expected, because the bound assumes three moves from every coordinate, but a coordinate on the left or right edge of the chart has only two. For $n \ge 8$ the measured ratio stays between 3.4 and 3.6, so each step makes the baseline about 3.5 times slower. Even with the smallest ratio we measured for these sizes, 3.4, a single run on a $20 \times 20$ chart would take around 16,000 seconds, or about four and a half hours. We did not run this, so it is only an estimate, but the DP would finish the same chart in well under a millisecond.
+For the steps shown in the table, the measured ratios are approximately 3.4 to 3.6. This rapid growth is consistent with the exponential search described in `planning.md`, but these finite measurements do not prove the asymptotic bound. Boundary coordinates have fewer than three legal moves, which makes the bound a loose description of the recursion tree; this fact alone does not determine the ratios of measured running times. Even with the smallest ratio we measured for these sizes, 3.4, a single run on a $20 \times 20$ chart would take around 16,000 seconds, or about four and a half hours. We did not run this, so it is only an estimate, but the DP would finish the same chart in well under a millisecond.
 
 Using dynamic programming we where able to create an alogorithm that finds the correct solution from every node at a faster runnign time then our basline. 
