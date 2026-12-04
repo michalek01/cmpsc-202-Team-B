@@ -38,7 +38,7 @@ We ran two experiments:
 | ![Comparison Plot (Linear Scale)](assets/comparison_plot.png) | ![Comparison Plot (Log Time Axis)](assets/comparison_plot_log.png) |
 | --- | --- |
 
-The left plot uses a linear time axis. The baseline stays close to zero up to about $n = 10$ and then rises quickly to 3.10 seconds at $n = 13$, while the DP line cannot be told apart from zero. The right plot shows the same data with a logarithmic time axis. On this scale the baseline points lie almost on a straight line, which is what exponential growth looks like when only the time axis is logarithmic. The DP also gets slower as $n$ grows, from 1.7 µs at $n = 2$ to 37 µs at $n = 13$, but much more slowly, so the gap between the two lines keeps getting wider.
+The left plot uses a linear time axis. The baseline stays close to zero up to about $n = 10$ and then rises quickly to 3.10 seconds at $n = 13$, while the DP line cannot be told apart from zero. The right plot shows the same data with a logarithmic time axis. On this scale the baseline points lie almost on a straight line, which is what exponential growth looks like when only the time axis is logarithmic. The DP algorithm's running time grows more slowly than the baseline's as $n$ increases, rising from 1.7 µs at $n = 2$ to 37 µs at $n = 13$, so the gap between the two lines keeps getting wider.
 
 | $n$ | Coordinates | Baseline (ms) | DP (ms) | Baseline / DP |
 | ---: | ---: | ---: | ---: | ---: |
