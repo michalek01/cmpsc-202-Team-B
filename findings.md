@@ -40,4 +40,6 @@ For the baseline, `planning.md` gives the upper bound $O(nm3^{n-1})$, which beco
 
 For the steps shown in the table, the measured ratios are approximately 3.4 to 3.6. This rapid growth is consistent with the exponential search described in `planning.md`, but these finite measurements do not prove the asymptotic bound. Boundary coordinates have fewer than three legal moves, which makes the bound a loose description of the recursion tree; this fact alone does not determine the ratios of measured running times. Even with the smallest ratio we measured for these sizes, 3.4, a single run on a $20 \times 20$ chart would take around 16,000 seconds, or about four and a half hours. We did not run this, so it is only an estimate, but the DP would finish the same chart in well under a millisecond.
 
-Using dynamic programming we where able to create an alogorithm that finds the correct solution from every node at a faster runnign time then our basline. 
+## Conclusion
+
+Both algorithms find the maximum total biomass density score and a valid path from the surface to the ocean floor that achieves it. The DP avoids repeated exploration by computing the best score from the surface to each coordinate once and storing predecessors to reconstruct an optimal path. Its $\Theta(nm)$ running time makes it practical for much larger grids than the exhaustive baseline: in our measurements, it was approximately 84,000 times faster on a $13 \times 13$ chart and processed a $2{,}000 \times 2{,}000$ chart in approximately 1.08 seconds.
