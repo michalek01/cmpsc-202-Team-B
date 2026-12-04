@@ -15,6 +15,15 @@ The left plot uses a linear time axis. The baseline stays close to zero up to ab
 
 At $n = 2$ the two algorithms take the same time, about 1.7 µs, since a $2 \times 2$ chart has only 4 valid paths and there is almost no repeated work for the DP to save. By $n = 13$ the DP is about 84,000 times faster than the baseline.
 
+## DP Scalability
+
+| ![DP Scalability (Linear Scale)](assets/scalability_plot.png) | ![DP Scalability (Log-Log)](assets/scalability_plot_log.png) |
+| --- | --- |
+
+The second experiment measured only the DP on square charts with side lengths of 100, 250, 500, 1,000, 1,500, and 2,000. These charts contain 10,000 to 4,000,000 coordinates. Each plotted time is the median of five runs on the same chart. The largest chart took approximately 1.08 seconds. The baseline was not measured at these sizes because its exhaustive search was already taking about 3.10 seconds on a $13 \times 13$ chart.
+
+Both plots use the total number of coordinates, $nm$, on the horizontal axis, rather than the side length $n$. The left plot uses linear axes, while the right uses logarithmic axes. Fitting a line to the logarithms of the six coordinate counts and median running times gives a slope of approximately 1.024. Thus, over the measured range, the DP's running time grew approximately in proportion to the number of coordinates. The measurements are stored in [the results CSV](assets/empirical_results.csv), and the plots and fit are produced in [the plotting notebook](src/plots.ipynb).
+
 ## Reflection & Complexity Analysis
 
 For the DP, `planning.md` gives a running time of $\Theta(nm)$. A slope of 1.024 on the log-log plot means the time grew almost exactly in proportion to the number of coordinates, so the measurements agree with this bound.
