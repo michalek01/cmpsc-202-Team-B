@@ -1,3 +1,16 @@
+# Project 3: Navigating the Sea — Findings
+
+## Problem & Approach
+
+The goal is to find a path through an $n \times m$ grid that maximizes the total biomass density score. The submersible starts in any column of the surface row and must reach the ocean floor, moving down-left, straight down, or down-right without leaving the grid. Scores may be positive, negative, or zero, and both the starting and ending coordinates count toward the total. The output is the maximum score and a path that achieves it; any optimal path is acceptable when scores tie. The grid need not be square.
+
+We implemented two algorithms in [methods.py](src/methods.py). The baseline recursively explores every valid path from every surface column, copying partial paths and comparing completed path scores. The dynamic programming (DP) algorithm instead computes the best score from the surface to each coordinate using at most three predecessors in the previous row. It stores predecessor choices to reconstruct an optimal path from the best coordinate on the ocean floor. This reuses solutions to overlapping subproblems instead of exploring them repeatedly. The full design and correctness arguments are in [planning.md](planning.md).
+
+## Experimental Setup & Correctness
+
+The benchmarks in [benchmark.py](src/benchmark.py) use square charts of random integer scores from -100 to 100, generated with seed 42. For each size, one chart is generated and each tested algorithm runs on that same chart five times. Only the algorithm call is timed with `time.perf_counter`, and we report the median. The first experiment compares both algorithms on side lengths 2 through 13; the second measures only the DP on larger charts. These measurements describe square inputs on one machine, rather than all possible grid shapes or execution environments.
+
+The existing [test suite](src/tests.py) checks both the returned score and the validity of the path. It includes negative scores, ties, single rows and columns, rectangular charts, and boundary moves. Both algorithms are also checked against an independent exhaustive reference on 500 random integer charts with up to six rows and six columns. Larger charts with a known optimal path test the DP beyond the baseline's practical range. All 14 tests pass. These checks support the implementation's correctness; the proofs in [planning.md](planning.md) explain why exhaustive search considers every valid path and why the DP recurrence preserves the optimal score at each coordinate. Further testing and measurement details are in [evaluation.md](evaluation.md).
 
 ## Baseline Comparison & Empirical Synthesis
 
@@ -38,7 +51,9 @@ For the baseline, `planning.md` gives the upper bound $O(nm3^{n-1})$, which beco
 | 11 | 12 | 3.48 | 3.57 |
 | 12 | 13 | 3.40 | 3.52 |
 
-For the steps shown in the table, the measured ratios are approximately 3.4 to 3.6. This rapid growth is consistent with the exponential search described in `planning.md`, but these finite measurements do not prove the asymptotic bound. Boundary coordinates have fewer than three legal moves, which makes the bound a loose description of the recursion tree; this fact alone does not determine the ratios of measured running times. Even with the smallest ratio we measured for these sizes, 3.4, a single run on a $20 \times 20$ chart would take around 16,000 seconds, or about four and a half hours. We did not run this, so it is only an estimate, but the DP would finish the same chart in well under a millisecond.
+For the steps shown in the table, the measured ratios are approximately 3.4 to 3.6. This rapid growth is consistent with the exponential search described in `planning.md`, but these finite measurements do not prove the asymptotic bound. Boundary coordinates have fewer than three legal moves, which makes the bound a loose description of the recursion tree; this fact alone does not determine the ratios of measured running times.
+
+If we assume that each increase in side length continues to multiply the baseline's running time by 3.4, extrapolating from $n = 13$ gives $3.095 \times 3.4^7 \approx 16{,}000$ seconds, or about four and a half hours, at $n = 20$. This is a conditional estimate, not a measured result or a lower bound: the observed multiplier need not remain constant beyond the tested sizes. Neither algorithm was benchmarked on a $20 \times 20$ chart in these experiments, so we do not report a measured DP time for that size.
 
 ## Conclusion
 
